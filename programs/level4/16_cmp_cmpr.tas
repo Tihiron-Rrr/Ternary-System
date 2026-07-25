@@ -1,0 +1,113 @@
+; Level 4 — Program 16: CMP (a < b) и CMPR (диапазонное сравнение)
+; Две версии CMP + тест CMPR.
+;
+; Инструкции: SET, CMP, B.GT, B.LT, CMPR, STORE, B
+;
+; CMPR Rs1, Rs2, Rs3: флаг = 
+;   T если Rs1 < Rs2 AND Rs1 < Rs3
+;   1 если Rs1 > Rs2 AND Rs1 > Rs3
+;   0 иначе
+;
+; Результаты:
+;   mem[100] = CMP(3, 10): -1 (3 < 10)
+;   mem[102] = CMPR(15, 10, 20): 0 (10 < 15 < 20, внутри диапазона)
+;   mem[104] = CMPR(25, 10, 20): 1 (25 > 10 AND 25 > 20, больше обоих)
+;   mem[106] = CMPR(5, 10, 20): T (5 < 10 AND 5 < 20, меньше обоих)
+
+start:
+    ; === CMP (меньше) ===
+    SET s25, 30        ; s25 = data[0] = 3
+    SET s26, 30        ; s26 = data[1] = 10
+    CMP s25, s26        ; флаг = T (3 < 10)
+    SET s27, 30        ; s27 = data[2] = -1
+    B store_cmp
+
+store_cmp:
+    SET s23, 24        ; s23 = data[5] = 100
+    STORE s27, [s23]    ; mem[100] = -1
+
+    ; === CMPR: внутри диапазона ===
+    SET s28, 21        ; s28 = data[3] = 15
+    SET s29, 21        ; s29 = data[4] = 10 (a)
+    SET s30, 21        ; s30 = data[5] = 20 (b)
+    CMPR s28, s29, s30   ; флаг: 15 vs [10, 20] → 15 внутри → 0
+    
+    ; Превращаем флаг в значение
+    ; Используем MUX с cond-суффиксом для чтения флага
+    ; B.EQ eq_case
+    ; B.LT lt_case
+    ; B.GT gt_case
+    ; ... проще: возьмём готовый флаг в R через условное присваивание
+    
+    ; На самом деле флаг сохранён в PSW, напрямую не доступен.
+    ; Используем B.EQ с записью константы:
+    MOV s31, zr       ; s31 = 0 (по умолчанию)
+    B.GT gt_cmpr1
+    B.LT lt_cmpr1
+    B store_cmpr1
+    
+gt_cmpr1:
+    SET s31, 12        ; s31 = 1
+    B store_cmpr1
+lt_cmpr1:
+    SET s31, 12        ; s31 = data[7]? давайте считать
+    B store_cmpr1
+
+store_cmpr1:
+    SET s24, 12        ; s24 = data[6] = 102
+    STORE s31, [s24]    ; mem[102] = CMPR(15, 10, 20) = 0
+
+    ; === CMPR: больше обоих ===
+    SET s32, 12       ; s32 = data[7] = 25
+    CMPR s32, s29, s30  ; флаг: 25 > 10 AND 25 > 20 → 1
+    MOV s33, zr      ; s33 = 0
+    B.GT gt_cmpr2
+    B.LT lt_cmpr2
+    B store_cmpr2
+gt_cmpr2:
+    SET s33, 9        ; s33 = 1
+    B store_cmpr2
+lt_cmpr2:
+    SET s33, 9        ; s33 = -1
+    B store_cmpr2
+
+store_cmpr2:
+    SET s25, 9         ; s25 = data[8] = 104
+    STORE s33, [s25]   ; mem[104] = 1
+
+    ; === CMPR: меньше обоих ===
+    SET s34, 9        ; s34 = data[9] = 5
+    CMPR s34, s29, s30  ; флаг: 5 < 10 AND 5 < 20 → T
+    MOV a0, zr      ; a0 = 0
+    B.GT gt_cmpr3
+    B.LT lt_cmpr3
+    B store_cmpr3
+gt_cmpr3:
+    SET a0, 6        ; a0 =...
+    B store_cmpr3
+lt_cmpr3:
+    SET a0, 6        ; a0 = -1
+    B store_cmpr3
+
+store_cmpr3:
+    SET s26, 6         ; s26 = data[10] = 106
+    STORE a0, [s26]   ; mem[106] = T (значение -1)
+
+end:
+    B end
+
+data:
+    .word 3           ; data[0]
+    .word 10          ; data[1]
+    .word -1          ; data[2]
+    .word 15          ; data[3]
+    .word 10          ; data[4]: a
+    .word 20          ; data[5]: b
+    .word 100         ; data[6]
+    .word 102         ; data[7]
+    .word 25          ; data[8]
+    .word 5           ; data[9]
+    .word 1           ; data[10]: константа 1
+    .word -1          ; data[11]: константа -1
+    .word 104         ; data[12]
+    .word 106         ; data[13]

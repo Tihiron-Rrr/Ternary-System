@@ -1,0 +1,43 @@
+; ─── Test 22: LOADB / STOREB — загрузка/сохранение bitryte (18 тритов) ───
+;
+;   MMU off: consecutive RAM trytes at addr N*3+1
+;   Bitryte (2 tryte): addr, addr+3
+;
+;   Буфер (2 bitryte):
+;     bitryte[0]: tryte addr 1, 4   (RAM 0, 1)
+;     bitryte[1]: tryte addr 7, 10  (RAM 2, 3)
+
+start:
+    ; ── Этап 1: запись bitryte через STOREB ──
+    SET s0, val_A        ; s0 = 123456
+    STOREB s0, [zr + 1]  ; mem[1..4] = младшие 18 тритов(123456)
+
+    SET s1, val_B        ; s1 = -7890
+    STOREB s1, [zr + 7]  ; mem[7..10] = -7890 (не пересекается с первым)
+
+    ; ── Этап 2: чтение bitryte обратно через LOADB ──
+    LOADB s2, [zr + 1]   ; s2 = 123456
+    LOADB s3, [zr + 7]   ; s3 = -7890
+
+    ; ── Этап 3: проверка LOADT + LOADB совместно ──
+    LOADT s4, [zr + 1]   ; s4 = low tryte 123456 = 5358
+    LOADT s5, [zr + 4]   ; s5 = high tryte 123456 = 6
+
+    ; ── Сохраняем результаты в RAM начиная с addr 361 ──
+    SET s13, res_ofs     ; s13 = 361
+    STORE s2, [s13]      ; res[0] = LOADB 123456
+    STORE s3, [s13 + 3]  ; res[1] = LOADB -7890
+    STORE s4, [s13 + 6]  ; res[2] = LOADT low(123456) = 5358
+    STORE s5, [s13 + 9]  ; res[3] = LOADT high(123456) = 6
+    STORE s0, [s13 + 12] ; res[4] = val_A = 123456
+    STORE s1, [s13 + 15] ; res[5] = val_B = -7890
+
+    B end
+
+; ─── Константы ───
+val_A:  .word 123456
+val_B:  .word -7890
+res_ofs: .word 361
+
+end:
+    B end

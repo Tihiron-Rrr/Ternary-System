@@ -1,0 +1,26 @@
+start:
+    SET R3, n_val
+    MOV R4, zr
+    SET R5, one
+    CMP R3, zr
+    B.EQ store_a
+    SET R6, one
+loop:
+    ADD R7, R4, R5
+    MOV R4, R5
+    MOV R5, R7
+    SUB R3, R3, R6
+    CMP R3, zr
+    B.GT loop
+store_b:
+    SET R1, res_addr
+    STORE R5, [R1]
+    B end
+store_a:
+    SET R1, res_addr
+    STORE R4, [R1]
+    B end
+n_val: .word 10
+one: .word 1
+res_addr: .word 100
+end: B end

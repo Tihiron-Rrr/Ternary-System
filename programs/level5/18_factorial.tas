@@ -1,0 +1,16 @@
+start:
+    SET s25, n_val
+    SET s26, one
+    SET s27, one
+loop:
+    MUL s26, s26, s25
+    SUB s25, s25, s27
+    CMP s25, s27
+    B.GT loop
+    SET s23, res_addr
+    STORE s26, [s23]
+    B end
+n_val: .word 5
+one: .word 1
+res_addr: .word 100
+end: B end

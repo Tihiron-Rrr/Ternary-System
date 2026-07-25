@@ -1,0 +1,19 @@
+start:
+    SET R3, val_a
+    SET R4, val_b
+    SET R5, pos
+    SET R6, size
+    EXT R7, R3, R5, R6
+    INS R8, R4, R5, R6
+    SET R1, res1
+    STORE R7, [R1]
+    SET R2, res2
+    STORE R8, [R2]
+    B end
+val_a: .word 729
+val_b: .word -1
+pos: .word 3
+size: .word 6
+res1: .word 100
+res2: .word 102
+end: B end

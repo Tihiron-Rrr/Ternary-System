@@ -1,0 +1,42 @@
+; ─── Test 23: .char and .string directives ───
+;
+;   Проверка кодировки символов.
+;   .char "X" → 1 tryte через CharTable
+;   .string "..." → N tryte
+
+; ─── Код ───
+start:
+    SET s0, ch_data
+    SET s1, ch_data2
+    SET s2, ch_str
+
+    MOV s4, zr
+    SET s5, bits_9
+    EXT s0, s0, s4, s5 ; s0 = 'A'
+    EXT s1, s1, s4, s5 ; s1 = 'Б'
+    EXT s2, s2, s4, s5 ; s2 = 'П' (первый символ строки)
+
+    SET s13, res_ofs
+    STORE s0, [s13]
+    STORE s1, [s13 + 3]
+    STORE s2, [s13 + 6]
+    B halt
+
+; ─── Halt (word-aligned — после B выше адрес кратен 3) ───
+halt:
+    B halt
+
+; ─── Данные (ROM) ───
+ch_data:  .char "A"    ; tryte 0
+          .char "!"    ; tryte 1
+          .tryte 0     ; tryte 2 → word at ch_data = [A, !, 0]
+
+ch_data2: .char "Б"    ; tryte 3
+          .char "в"    ; tryte 4
+          .tryte 0     ; tryte 5 → word at ch_data2 = [Б, в, 0]
+
+ch_str:   .string "Привет" ; 6 tryte: П, р, и, в, е, т
+          .tryte 0     ; tryte 12 (padding)
+
+bits_9:   .word 9
+res_ofs:  .word 361

@@ -1,0 +1,13 @@
+start:
+    SET R3, data0
+    SET R4, data1
+    SET R1, res1
+    STORE R3, [R1]
+    SET R2, res2
+    STORE R4, [R2]
+    B end
+data0: .word 777
+data1: .word 888
+res1: .word 100
+res2: .word 102
+end: B end

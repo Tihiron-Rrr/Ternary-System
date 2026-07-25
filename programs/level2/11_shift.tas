@@ -1,0 +1,19 @@
+start:
+    SET R3, val_a
+    SET R4, val_b
+    SHL R5, R3, R4
+    SHR R6, R5, R4
+    ROTL R7, R3, R4
+    SET R1, res1
+    STORE R5, [R1]
+    SET R2, res2
+    STORE R6, [R2]
+    SET R8, res3
+    STORE R7, [R8]
+    B end
+val_a: .word 1
+val_b: .word 3
+res1: .word 100
+res2: .word 102
+res3: .word 104
+end: B end

@@ -1,0 +1,25 @@
+start:
+    SET s25, val_a
+    SET s26, val_b
+    CMP s25, s26
+    SET s27, const_one
+    B.GT store
+    SET s27, const_neg
+    B.LT store
+    MOV s27, zr
+store:
+    SET s23, res_addr
+    STORE s27, [s23]
+    SET s24, res_a
+    STORE s25, [s24]
+    SET s28, res_b
+    STORE s26, [s28]
+    B end
+val_a: .word 10
+val_b: .word 5
+const_one: .word 1
+const_neg: .word -1
+res_addr: .word 100
+res_a: .word 102
+res_b: .word 104
+end: B end

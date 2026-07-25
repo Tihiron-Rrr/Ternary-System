@@ -1,0 +1,14 @@
+/home/TihironRrr/.openclaw/workspace/ternary/assembler/Assembler/bin/Debug/net8.0/Assembler
+/home/TihironRrr/.openclaw/workspace/ternary/assembler/Assembler/bin/Debug/net8.0/Assembler.deps.json
+/home/TihironRrr/.openclaw/workspace/ternary/assembler/Assembler/bin/Debug/net8.0/Assembler.runtimeconfig.json
+/home/TihironRrr/.openclaw/workspace/ternary/assembler/Assembler/bin/Debug/net8.0/Assembler.dll
+/home/TihironRrr/.openclaw/workspace/ternary/assembler/Assembler/bin/Debug/net8.0/Assembler.pdb
+/home/TihironRrr/.openclaw/workspace/ternary/assembler/Assembler/obj/Debug/net8.0/Assembler.GeneratedMSBuildEditorConfig.editorconfig
+/home/TihironRrr/.openclaw/workspace/ternary/assembler/Assembler/obj/Debug/net8.0/Assembler.AssemblyInfoInputs.cache
+/home/TihironRrr/.openclaw/workspace/ternary/assembler/Assembler/obj/Debug/net8.0/Assembler.AssemblyInfo.cs
+/home/TihironRrr/.openclaw/workspace/ternary/assembler/Assembler/obj/Debug/net8.0/Assembler.csproj.CoreCompileInputs.cache
+/home/TihironRrr/.openclaw/workspace/ternary/assembler/Assembler/obj/Debug/net8.0/Assembler.dll
+/home/TihironRrr/.openclaw/workspace/ternary/assembler/Assembler/obj/Debug/net8.0/refint/Assembler.dll
+/home/TihironRrr/.openclaw/workspace/ternary/assembler/Assembler/obj/Debug/net8.0/Assembler.pdb
+/home/TihironRrr/.openclaw/workspace/ternary/assembler/Assembler/obj/Debug/net8.0/Assembler.genruntimeconfig.cache
+/home/TihironRrr/.openclaw/workspace/ternary/assembler/Assembler/obj/Debug/net8.0/ref/Assembler.dll

@@ -1,0 +1,25 @@
+start:
+    SET s25, sel1
+    SET s26, sel2
+    SET s27, sel3
+    SET s28, if_val
+    SET s29, else_val
+    MUX s30, s25, s28, s29
+    MUX s31, s26, s28, s29
+    MUX s32, s27, s28, s29
+    SET s23, res1
+    STORE s30, [s23]
+    SET s24, res2
+    STORE s31, [s24]
+    SET s33, res3
+    STORE s32, [s33]
+    B end
+sel1: .word 1
+sel2: .word -1
+sel3: .word 0
+if_val: .word 100
+else_val: .word 200
+res1: .word 100
+res2: .word 102
+res3: .word 104
+end: B end

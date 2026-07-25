@@ -1,0 +1,22 @@
+start:
+    SET sp, stack_base
+    SET R5, val1
+    SET R6, val2
+    SET R7, val3
+    PUSH R5
+    PUSH R6
+    PUSH R7
+    POP R8
+    POP R9
+    POP R10
+    ADD R11, R8, R9
+    ADD R11, R11, R10
+    SET R1, res_addr
+    STORE R11, [R1]
+    B end
+val1: .word 10
+val2: .word 20
+val3: .word 30
+stack_base: .word 502
+res_addr: .word 100
+end: B end

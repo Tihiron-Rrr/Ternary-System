@@ -1,0 +1,14 @@
+/home/TihironRrr/.openclaw/workspace/ternary/vm/VM/obj/Debug/net8.0/VM.GeneratedMSBuildEditorConfig.editorconfig
+/home/TihironRrr/.openclaw/workspace/ternary/vm/VM/obj/Debug/net8.0/VM.AssemblyInfoInputs.cache
+/home/TihironRrr/.openclaw/workspace/ternary/vm/VM/obj/Debug/net8.0/VM.AssemblyInfo.cs
+/home/TihironRrr/.openclaw/workspace/ternary/vm/VM/obj/Debug/net8.0/VM.csproj.CoreCompileInputs.cache
+/home/TihironRrr/.openclaw/workspace/ternary/vm/VM/bin/Debug/net8.0/VM
+/home/TihironRrr/.openclaw/workspace/ternary/vm/VM/bin/Debug/net8.0/VM.deps.json
+/home/TihironRrr/.openclaw/workspace/ternary/vm/VM/bin/Debug/net8.0/VM.runtimeconfig.json
+/home/TihironRrr/.openclaw/workspace/ternary/vm/VM/bin/Debug/net8.0/VM.dll
+/home/TihironRrr/.openclaw/workspace/ternary/vm/VM/bin/Debug/net8.0/VM.pdb
+/home/TihironRrr/.openclaw/workspace/ternary/vm/VM/obj/Debug/net8.0/VM.dll
+/home/TihironRrr/.openclaw/workspace/ternary/vm/VM/obj/Debug/net8.0/refint/VM.dll
+/home/TihironRrr/.openclaw/workspace/ternary/vm/VM/obj/Debug/net8.0/VM.pdb
+/home/TihironRrr/.openclaw/workspace/ternary/vm/VM/obj/Debug/net8.0/VM.genruntimeconfig.cache
+/home/TihironRrr/.openclaw/workspace/ternary/vm/VM/obj/Debug/net8.0/ref/VM.dll

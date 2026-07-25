@@ -1,0 +1,25 @@
+start:
+    SET R3, int_a
+    SET R4, int_b
+    I2F R5, R3
+    I2F R6, R4
+    FADD R8, R5, R6
+    FMUL R9, R5, R6
+    F2I R10, R8
+    F2I R11, R9
+    SET R1, res1
+    STORE R5, [R1]
+    SET R2, res2
+    STORE R8, [R2]
+    SET R12, res3
+    STORE R9, [R12]
+    SET R13, res4
+    STORE R11, [R13]
+    B end
+int_a: .word 5
+int_b: .word 3
+res1: .word 100
+res2: .word 102
+res3: .word 104
+res4: .word 106
+end: B end

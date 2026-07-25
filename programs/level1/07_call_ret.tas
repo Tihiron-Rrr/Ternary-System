@@ -1,0 +1,12 @@
+start:
+    SET R3, input_val
+    CALL double
+    SET R1, res_addr
+    STORE R3, [R1]
+    B end
+double:
+    ADD R3, R3, R3
+    RET
+input_val: .word 21
+res_addr: .word 100
+end: B end

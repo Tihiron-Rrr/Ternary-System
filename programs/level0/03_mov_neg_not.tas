@@ -1,0 +1,17 @@
+start:
+    SET R3, value
+    NEG R5, R3
+    NOT R6, R3
+    MOV R7, R3
+    SET R1, res1
+    STORE R5, [R1]
+    SET R2, res2
+    STORE R6, [R2]
+    SET R4, res3
+    STORE R7, [R4]
+    B end
+value: .word 42
+res1: .word 100
+res2: .word 102
+res3: .word 104
+end: B end

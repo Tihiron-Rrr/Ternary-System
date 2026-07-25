@@ -1,0 +1,11 @@
+--- src/Mmu.cs
++++ src/Mmu.cs
+@@ -44,7 +44,7 @@
+         long l2EntryAddr = l2TableBase + l2Index * 3L;
+         int[] l2Word = _memory.ReadWordPhys(1, (int)l2EntryAddr);
+         long l2Val = TrytesToLong(l2Word);
+-        if (l2Valid != 1) throw new PageFaultException(virtualAddr, "L2 entry not valid");
++        if (l2Valid != 1) throw new PageFaultException(virtualAddr, $"L2 entry not valid: vpn={virtualAddr/27} l2i={l2Index} addr={l2EntryAddr} trytes={l2Word[0]},{l2Word[1]},{l2Word[2]} vbit={l2Valid}");
+ 
+         // Parse L2 PTE
+ 

@@ -1,0 +1,59 @@
+; ─── Test 21: LOADT / STORET — загрузка/сохранение tryte (9 тритов) ───
+;
+;   В режиме MMU=off RAM-адреса: tryte_N → адрес N×3 + 1
+;   Буфер: RAM tryte 0,1,2 → адреса 1, 4, 7
+;   Результаты: начиная с RAM tryte 33 → адрес 100
+
+start:
+    ; ── Этап 1: запись трёх tryte через STORET ──
+    SET s0, val_m7       ; s0 = -7
+    STORET s0, [zr + 1]  ; mem[1] = -7 (RAM tryte 0)
+
+    SET s1, val_42       ; s1 = 42
+    STORET s1, [zr + 4]  ; mem[4] = 42 (RAM tryte 1)
+
+    SET s2, val_100      ; s2 = 100
+    STORET s2, [zr + 7]  ; mem[7] = 100 (RAM tryte 2)
+
+    ; ── Этап 2: чтение tryte обратно через LOADT ──
+    LOADT s4, [zr + 1]   ; s4 = mem[1] = -7
+    LOADT s5, [zr + 4]   ; s5 = mem[4] = 42
+    LOADT s6, [zr + 7]   ; s6 = mem[7] = 100
+
+    ; ── Этап 3: читаем слово целиком через LOAD ──
+    ; Слово из адреса 1 → RAM tryte 0..2
+    LOAD s7, [zr + 1]    ; s7 = RAM[0..2] = -7 + 42*19683 + 100*19683^2
+
+    ; ── Этап 4: выборочная запись tryte ──
+    SET s8, val_m99      ; s8 = -99
+    STORET s8, [zr + 4]  ; меняем RAM tryte 1 c 42 на -99 (0 и 2 не тронуты)
+
+    ; ── Этап 5: проверка после замены ──
+    LOAD s9, [zr + 1]    ; s9 = слово после замены
+    LOADT s10, [zr + 1]  ; s10 = RAM[0] = -7
+    LOADT s11, [zr + 4]  ; s11 = RAM[1] = -99
+    LOADT s12, [zr + 7]  ; s12 = RAM[2] = 100
+
+    ; ── Сохраняем результаты в RAM начиная с адреса 100 ──
+    ; (100 mod 3 = 1 → RAM tryte 33)
+    SET s13, res_ofs     ; s13 = 100
+    STORE s4, [s13]      ; res[0] = LOADT -7
+    STORE s5, [s13 + 3]  ; res[1] = LOADT 42
+    STORE s6, [s13 + 6]  ; res[2] = LOADT 100
+    STORE s7, [s13 + 9]  ; res[3] = полное слово ДО замены
+    STORE s9, [s13 + 12] ; res[4] = полное слово ПОСЛЕ замены
+    STORE s10, [s13 + 15]; res[5] = нижний tryte после (-7)
+    STORE s11, [s13 + 18]; res[6] = средний tryte после (-99)
+    STORE s12, [s13 + 21]; res[7] = верхний tryte после (100)
+
+    B end
+
+; ─── Константы ───
+val_m7:  .word -7
+val_42:  .word 42
+val_100: .word 100
+val_m99: .word -99
+res_ofs: .word 100
+
+end:
+    B end

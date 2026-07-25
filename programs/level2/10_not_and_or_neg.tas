@@ -1,0 +1,23 @@
+start:
+    SET s25, val_a
+    SET s26, val_b
+    NOT s27, s25
+    AND s28, s25, s26
+    OR s29, s25, s26
+    NEG s30, s25
+    SET s23, res1
+    STORE s27, [s23]
+    SET s24, res2
+    STORE s28, [s24]
+    SET s31, res3
+    STORE s29, [s31]
+    SET s32, res4
+    STORE s30, [s32]
+    B end
+val_a: .word 42
+val_b: .word 15
+res1: .word 100
+res2: .word 102
+res3: .word 104
+res4: .word 106
+end: B end

@@ -1,0 +1,24 @@
+; Test program for T3A assembler
+; Simple sum: zr = s23 + s24
+
+start:
+    ADD s27, s25, s32      ; s27 = s25 + s32
+    SUB s28, s27, s23       ; s28 = s27 - s23
+    MUL s29, s28, s24       ; s29 = s28 * s24
+    B.LT loop            ; branch if less than
+    B start              ; unconditional branch
+
+loop:
+    LOAD s32, [sp]       ; load from stack
+    LOAD s33, [s27 + s25]  ; load with index
+    LOAD s34, [s27 + s25 * 3 + 42] ; load with scale and offset
+    STORE a2, [s32]     ; store to address in s32
+    PUSH s27              ; push to stack
+    POP s28               ; pop from stack
+    NEG s26, s24           ; s26 = -s24
+    RET                  ; return
+
+data:
+    .word 42             ; a word
+    .tryte -7            ; a tryte
+    .bitryte 123456      ; a bitryte
